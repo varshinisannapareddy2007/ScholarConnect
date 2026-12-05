@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | ScholarConnect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #0B0912;
+            color: #FFFFFF;
+        }
+
+        .dashboard-section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .dashboard-welcome {
+            background: linear-gradient(135deg, #241334, #171321);
+            border: 1px solid #563078;
+            border-radius: 18px;
+            padding: 35px;
+            margin-bottom: 35px;
+        }
+
+        .tagline {
+            color: #C084FC;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .dashboard-welcome h1 {
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .description {
+            color: #AAA0B8;
+            line-height: 1.7;
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+            font-size: 23px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .dashboard-card {
+            background: #171321;
+            border: 1px solid #30233E;
+            border-radius: 16px;
+            padding: 28px;
+            transition: 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-6px);
+            border-color: #A855F7;
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.15);
+        }
+
+        .dashboard-card h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .dashboard-card h3 {
+            color: #C084FC;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-card p {
+            color: #AAA0B8;
+            font-size: 14px;
+            line-height: 1.7;
+            min-height: 48px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 20px;
+            background: #A855F7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            background: #C084FC;
+            color: #0B0912;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-section {
+                padding: 20px 15px;
+            }
+
+            .dashboard-welcome {
+                padding: 24px;
+            }
+
+            .dashboard-welcome h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Scholar<span>Connect</span></div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="dashboard-section">
+
+        <div class="dashboard-welcome">
+            <p class="tagline">STUDENT DASHBOARD</p>
+
+            <h1>Welcome, {{ session['student_name'] }}! 👋</h1>
+
+            <p class="description">
+                Your journey towards educational opportunities starts here.
+                Discover scholarships and move closer to your academic goals.
+            </p>
+        </div>
+
+        <h2 class="section-heading">Your Student Workspace</h2>
+
+        <div class="dashboard-grid">
+
+            <!-- FIND SCHOLARSHIPS -->
+            <div class="dashboard-card">
+                <h2>🎓</h2>
+                <h3>Find Scholarships</h3>
+                <p>
+                    Explore scholarship opportunities
+                    available for your education.
+                </p>
+
+                <a href="{{ url_for('scholarships') }}" class="main-btn">
+                    Explore Scholarships →
+                </a>
+            </div>
+
+            <!-- SAVED SCHOLARSHIPS -->
+            <div class="dashboard-card">
+                <h2>💜</h2>
+                <h3>Saved Scholarships</h3>
+                <p>
+                    Keep your favourite scholarship
+                    opportunities in one place.
+                </p>
+
+                <a href="{{ url_for('saved') }}" class="main-btn">
+                    View Saved →
+                </a>
+            </div>
+
+            <!-- APPLICATIONS -->
+            <div class="dashboard-card">
+                <h2>📋</h2>
+                <h3>My Applications</h3>
+                <p>
+                    Track the progress and status
+                    of your scholarship applications.
+                </p>
+
+                <a href="{{ url_for('applications') }}" class="main-btn">
+                    Track Applications →
+                </a>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="dashboard-card">
+                <h2>👤</h2>
+                <h3>My Profile</h3>
+                <p>
+                    View and manage your student
+                    account information.
+                </p>
+
+                <a href="{{ url_for('profile') }}" class="main-btn">
+                    View Profile →
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

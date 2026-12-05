@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | ScholarConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #0B0912;
+            color: #FFFFFF;
+        }
+
+        .dashboard-section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .dashboard-welcome {
+            background: linear-gradient(135deg, #241334, #171321);
+            border: 1px solid #563078;
+            border-radius: 18px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+
+        .tagline {
+            color: #C084FC;
+            letter-spacing: 3px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .dashboard-welcome h1 {
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .description {
+            color: #AAA0B8;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .dashboard-card {
+            background: #171321;
+            border: 1px solid #30233E;
+            border-radius: 16px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            border-color: #A855F7;
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.15);
+        }
+
+        .dashboard-card h2 {
+            font-size: 30px;
+        }
+
+        .dashboard-card h3 {
+            color: #C084FC;
+            margin: 12px 0;
+        }
+
+        .dashboard-card h1 {
+            font-size: 35px;
+            margin: 10px 0;
+        }
+
+        .dashboard-card p {
+            color: #AAA0B8;
+            font-size: 14px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 11px 18px;
+            background: #A855F7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            background: #C084FC;
+            color: #0B0912;
+        }
+
+        .section-heading {
+            color: #FFFFFF;
+            margin: 30px 0 18px;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-section {
+                padding: 20px 15px;
+            }
+
+            .dashboard-welcome {
+                padding: 24px;
+            }
+
+            .dashboard-welcome h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Scholar<span>Connect</span></div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="dashboard-section">
+
+        <div class="dashboard-welcome">
+            <p class="tagline">ADMIN CONTROL CENTER</p>
+
+            <h1>Welcome, {{ admin_name }} 👋</h1>
+
+            <p class="description">
+                Manage scholarships, students and applications
+                from one place.
+            </p>
+        </div>
+
+        <h2 class="section-heading">Platform Overview</h2>
+
+        <!-- STATISTICS -->
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h2>👨‍🎓</h2>
+                <h3>Total Students</h3>
+                <h1>{{ total_students }}</h1>
+                <p>Registered students</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>🎓</h2>
+                <h3>Total Scholarships</h3>
+                <h1>{{ total_scholarships }}</h1>
+                <p>Scholarship records</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>📋</h2>
+                <h3>Total Applications</h3>
+                <h1>{{ total_applications }}</h1>
+                <p>Applications submitted</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>⏳</h2>
+                <h3>Pending Applications</h3>
+                <h1>{{ pending_applications }}</h1>
+                <p>Waiting for review</p>
+            </div>
+
+        </div>
+
+        <h2 class="section-heading">Management Center</h2>
+
+        <!-- MANAGEMENT OPTIONS -->
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+                <h2>🎓</h2>
+                <h3>Manage Scholarships</h3>
+                <p>Add, edit and delete scholarship records.</p>
+
+                <a href="{{ url_for('admin_scholarships') }}" class="main-btn">
+                    Manage Scholarships →
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>👨‍🎓</h2>
+                <h3>View Students</h3>
+                <p>View registered student information.</p>
+
+                <a href="{{ url_for('admin_students') }}" class="main-btn">
+                    View Students →
+                </a>
+            </div>
+
+            <div class="dashboard-card">
+                <h2>📋</h2>
+                <h3>Applications</h3>
+                <p>Review and update student applications.</p>
+
+                <a href="{{ url_for('admin_applications') }}" class="main-btn">
+                    View Applications →
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

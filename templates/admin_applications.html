@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Applications | ScholarConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Scholar<span>Connect</span></div>
+        <div>
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('admin_logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Manage Applications</h1>
+        <p>View and manage student scholarship applications.</p>
+
+        <div class="card">
+            <h2>All Applications</h2>
+
+            {% if applications %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Email</th>
+                        <th>Scholarship</th>
+                        <th>Application Date</th>
+                        <th>Current Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for application in applications %}
+                    <tr>
+                        <td>{{ application.full_name }}</td>
+                        <td>{{ application.email }}</td>
+                        <td>{{ application.title }}</td>
+                        <td>{{ application.application_date }}</td>
+                        <td>{{ application.status }}</td>
+                        <td>
+                            <form method="POST"
+                                  action="{{ url_for('update_application_status', application_id=application.id) }}">
+                                <select name="status" required>
+                                    <option value="Pending" {% if application.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                    <option value="Approved" {% if application.status == 'Approved' %}selected{% endif %}>Approved</option>
+                                    <option value="Rejected" {% if application.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                                </select>
+                                <button type="submit">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+            <p>No applications submitted yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

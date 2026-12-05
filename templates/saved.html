@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved Scholarships | ScholarConnect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #0B0912;
+            color: #FFFFFF;
+        }
+
+        .dashboard-section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .dashboard-welcome {
+            background: linear-gradient(135deg, #241334, #171321);
+            border: 1px solid #563078;
+            border-radius: 18px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+
+        .tagline {
+            color: #C084FC;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .dashboard-welcome h1 {
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .description {
+            color: #AAA0B8;
+            line-height: 1.7;
+        }
+
+        .scholarship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .scholarship-card {
+            background: #171321;
+            border: 1px solid #30233E;
+            border-radius: 16px;
+            padding: 25px;
+            transition: 0.3s ease;
+        }
+
+        .scholarship-card:hover {
+            transform: translateY(-5px);
+            border-color: #A855F7;
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.12);
+        }
+
+        .scholarship-card h3 {
+            color: #C084FC;
+            font-size: 21px;
+            margin: 12px 0;
+        }
+
+        .scholarship-card p {
+            color: #AAA0B8;
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .scholarship-card strong {
+            color: #FFFFFF;
+        }
+
+        .main-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #A855F7;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .main-btn:hover {
+            background: #C084FC;
+            color: #0B0912;
+        }
+
+        .empty-message {
+            background: #171321;
+            border: 1px solid #30233E;
+            border-radius: 14px;
+            padding: 30px;
+            text-align: center;
+            color: #AAA0B8;
+            grid-column: 1 / -1;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 20px;
+            background: #A855F7;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-section {
+                padding: 20px 15px;
+            }
+
+            .dashboard-welcome {
+                padding: 24px;
+            }
+
+            .dashboard-welcome h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Scholar<span>Connect</span></div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('scholarships') }}">Find Scholarships</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="dashboard-section">
+
+        <div class="dashboard-welcome">
+            <p class="tagline">YOUR FAVOURITES</p>
+
+            <h1>Saved Scholarships 💜</h1>
+
+            <p class="description">
+                All your favourite scholarship opportunities
+                are organised in one place.
+            </p>
+        </div>
+
+        <div class="scholarship-grid">
+
+            {% for scholarship in scholarships %}
+
+            <div class="scholarship-card">
+
+                <p class="tagline">SAVED SCHOLARSHIP</p>
+
+                <h3>{{ scholarship.title }}</h3>
+
+                <p>
+                    <strong>Provider:</strong>
+                    {{ scholarship.provider or "Not specified" }}
+                </p>
+
+                <p>
+                    <strong>Amount:</strong>
+                    ₹{{ scholarship.amount or "Not specified" }}
+                </p>
+
+                <p>
+                    <strong>Deadline:</strong>
+                    {{ scholarship.deadline or "Not specified" }}
+                </p>
+
+                <p>
+                    <strong>Eligibility:</strong>
+                    {{ scholarship.eligibility or "Details not available" }}
+                </p>
+
+                <p>
+                    {{ scholarship.description or "" }}
+                </p>
+
+                <!-- REMOVE SAVED SCHOLARSHIP -->
+                <form
+                    action="{{ url_for('remove_scholarship', scholarship_id=scholarship.id) }}"
+                    method="POST"
+                    onsubmit="return confirm('Remove this scholarship from your saved list?');"
+                >
+
+                    <button type="submit" class="main-btn">
+                        Remove from Saved
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-message">
+                <h3>No Saved Scholarships Yet 💜</h3>
+
+                <p>
+                    Explore scholarships and save the opportunities
+                    that interest you.
+                </p>
+
+                <a href="{{ url_for('scholarships') }}" class="explore-btn">
+                    Explore Scholarships →
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</body>
+</html>

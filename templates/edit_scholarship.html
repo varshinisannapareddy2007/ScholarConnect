@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Scholarship | ScholarConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .edit-container {
+            max-width: 750px;
+            margin: 50px auto;
+            padding: 30px;
+            background: #171321;
+            border: 1px solid #49305f;
+            border-radius: 16px;
+        }
+
+        .edit-container h1 {
+            color: #C084FC;
+            margin-bottom: 10px;
+        }
+
+        .edit-container p {
+            color: #AAA0B8;
+            margin-bottom: 25px;
+        }
+
+        .edit-form label {
+            display: block;
+            color: white;
+            margin: 15px 0 8px;
+        }
+
+        .edit-form input,
+        .edit-form textarea {
+            width: 100%;
+            padding: 13px;
+            background: #0B0912;
+            border: 1px solid #49305f;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .edit-form textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .edit-form input:focus,
+        .edit-form textarea:focus {
+            outline: none;
+            border-color: #A855F7;
+        }
+
+        .edit-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .edit-actions button,
+        .edit-actions a {
+            padding: 12px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .save-btn {
+            background: #A855F7;
+            color: white;
+            border: none;
+        }
+
+        .cancel-btn {
+            background: transparent;
+            color: white;
+            border: 1px solid #A855F7;
+        }
+
+        .save-btn:hover {
+            background: #9333EA;
+        }
+
+        @media (max-width: 600px) {
+            .edit-container {
+                margin: 20px 12px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Scholar<span>Connect</span></div>
+        <div class="nav-links">
+            <a href="/admin-dashboard">Dashboard</a>
+            <a href="/admin-scholarships">Scholarships</a>
+            <a href="/admin-logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="edit-container">
+
+        <h1>Edit Scholarship ✏️</h1>
+        <p>Update the scholarship information below.</p>
+
+        <form class="edit-form"
+              method="POST"
+              action="{{ url_for('edit_scholarship', scholarship_id=scholarship.id) }}">
+
+            <label>Scholarship Title</label>
+            <input type="text"
+                   name="title"
+                   value="{{ scholarship.title }}"
+                   required>
+
+            <label>Provider Name</label>
+            <input type="text"
+                   name="provider"
+                   value="{{ scholarship.provider or '' }}">
+
+            <label>Scholarship Amount (₹)</label>
+            <input type="number"
+                   name="amount"
+                   min="0"
+                   step="0.01"
+                   value="{{ scholarship.amount or '' }}">
+
+            <label>Application Deadline</label>
+            <input type="date"
+                   name="deadline"
+                   value="{{ scholarship.deadline.strftime('%Y-%m-%d') if scholarship.deadline else '' }}">
+
+            <label>Eligibility</label>
+            <textarea name="eligibility">{{ scholarship.eligibility or '' }}</textarea>
+
+            <label>Description</label>
+            <textarea name="description">{{ scholarship.description or '' }}</textarea>
+
+            <div class="edit-actions">
+                <button type="submit" class="save-btn">
+                    Save Changes
+                </button>
+
+                <a href="/admin-scholarships" class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarConnect | Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Scholar<span>Connect</span></div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#scholarships">Scholarships</a>
+            <a href="#about">About</a>
+            <a href="/login" class="login-btn">Login</a>
+            <a href="/register" class="main-btn">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="tagline">YOUR FUTURE STARTS HERE</p>
+
+            <h1>
+                Discover Scholarships.<br>
+                <span>Unlock Your Future.</span>
+            </h1>
+
+            <p class="description">
+                Find the right scholarships for your education.
+                Explore opportunities and take the next step
+                towards achieving your dreams.
+            </p>
+
+            <a href="/register" class="main-btn">Get Started →</a>
+            <a href="#scholarships" class="login-btn">Explore Scholarships</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h2>100+</h2>
+            <p>Scholarships</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>50+</h2>
+            <p>Institutions</p>
+        </div>
+
+        <div class="stat-card">
+            <h2>₹10L+</h2>
+            <p>Funding Opportunities</p>
+        </div>
+    </section>
+
+    <section class="scholarships" id="scholarships">
+        <p class="tagline">EXPLORE OPPORTUNITIES</p>
+        <h2>Featured Scholarships</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>National Scholarship</h3>
+                <p>Financial support for eligible students pursuing higher education.</p>
+                <a href="/scholarships">View Details →</a>
+            </div>
+
+            <div class="card">
+                <h3>Merit Scholarship</h3>
+                <p>Opportunities for students with strong academic performance.</p>
+                <a href="/scholarships">View Details →</a>
+            </div>
+
+            <div class="card">
+                <h3>State Scholarship</h3>
+                <p>Explore financial assistance opportunities offered by state governments.</p>
+                <a href="/scholarships">View Details →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About ScholarConnect</h2>
+        <p>
+            ScholarConnect helps students discover scholarship
+            opportunities and make informed decisions about their education.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 ScholarConnect | Empowering Students</p>
+    </footer>
+
+</body>
+</html>

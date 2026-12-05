@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | ScholarConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #0B0912;
+            color: #ffffff;
+        }
+
+        .profile-section {
+            max-width: 850px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        .profile-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .profile-heading .tagline {
+            color: #C084FC;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        .profile-heading h1 {
+            font-size: 38px;
+            margin: 12px 0;
+        }
+
+        .profile-card {
+            background: #171321;
+            border: 1px solid #63369A;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(168, 85, 247, 0.12);
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7E22CE, #C084FC);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-name {
+            text-align: center;
+            color: #C084FC;
+            font-size: 26px;
+            margin-bottom: 30px;
+        }
+
+        .profile-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-box {
+            background: #211A2E;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #38264D;
+        }
+
+        .info-box p {
+            color: #AAA0B8;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .info-box h3 {
+            color: #ffffff;
+            font-size: 16px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-actions {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .profile-btn {
+            display: inline-block;
+            background: #A855F7;
+            color: white;
+            padding: 13px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .profile-btn:hover {
+            background: #C084FC;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 600px) {
+            .profile-info {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card {
+                padding: 25px 18px;
+            }
+
+            .profile-heading h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Scholar<span>Connect</span></div>
+
+        <div class="nav-links">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/scholarships">Find Scholarships</a>
+            <a href="/applications">My Applications</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <section class="profile-section">
+
+        <div class="profile-heading">
+            <p class="tagline">YOUR ACCOUNT</p>
+            <h1>My Profile 👤</h1>
+            <p class="description">
+                Your personal information at one place.
+            </p>
+        </div>
+
+        <div class="profile-card">
+
+            <div class="profile-avatar">👤</div>
+
+            <h2 class="profile-name">
+                {{ student.full_name }}
+            </h2>
+
+            <div class="profile-info">
+
+                <div class="info-box">
+                    <p>FULL NAME</p>
+                    <h3>{{ student.full_name }}</h3>
+                </div>
+
+                <div class="info-box">
+                    <p>EMAIL ADDRESS</p>
+                    <h3>{{ student.email }}</h3>
+                </div>
+
+                <div class="info-box">
+                    <p>ACCOUNT ID</p>
+                    <h3>#{{ student.id }}</h3>
+                </div>
+
+                <div class="info-box">
+                    <p>JOINED DATE</p>
+                    <h3>{{ student.created_at }}</h3>
+                </div>
+
+            </div>
+
+            <div class="profile-actions">
+                <a href="/dashboard" class="profile-btn">
+                    ← Back to Dashboard
+                </a>
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

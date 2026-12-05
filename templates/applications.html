@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | ScholarConnect</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            background: #0B0912;
+            color: #FFFFFF;
+        }
+
+        .dashboard-section {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .dashboard-welcome {
+            background: linear-gradient(135deg, #241334, #171321);
+            border: 1px solid #563078;
+            border-radius: 18px;
+            padding: 35px;
+            margin-bottom: 30px;
+        }
+
+        .tagline {
+            color: #C084FC;
+            letter-spacing: 2px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .dashboard-welcome h1 {
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .description {
+            color: #AAA0B8;
+            line-height: 1.7;
+        }
+
+        .scholarship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+
+        .scholarship-card {
+            background: #171321;
+            border: 1px solid #30233E;
+            border-radius: 16px;
+            padding: 25px;
+            transition: 0.3s ease;
+        }
+
+        .scholarship-card:hover {
+            transform: translateY(-5px);
+            border-color: #A855F7;
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.12);
+        }
+
+        .scholarship-card h3 {
+            color: #C084FC;
+            font-size: 21px;
+            margin: 12px 0;
+        }
+
+        .scholarship-card p {
+            color: #AAA0B8;
+            font-size: 14px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .scholarship-card strong {
+            color: #FFFFFF;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .status-pending {
+            background: #493719;
+            color: #FACC15;
+            border: 1px solid #A16207;
+        }
+
+        .status-approved {
+            background: #143B2A;
+            color: #4ADE80;
+            border: 1px solid #15803D;
+        }
+
+        .status-rejected {
+            background: #451B25;
+            color: #F87171;
+            border: 1px solid #B91C1C;
+        }
+
+        .empty-message {
+            background: #171321;
+            border: 1px solid #30233E;
+            border-radius: 14px;
+            padding: 30px;
+            text-align: center;
+            color: #AAA0B8;
+            grid-column: 1 / -1;
+        }
+
+        .explore-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 20px;
+            background: #A855F7;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            .dashboard-section {
+                padding: 20px 15px;
+            }
+
+            .dashboard-welcome {
+                padding: 24px;
+            }
+
+            .dashboard-welcome h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Scholar<span>Connect</span></div>
+
+        <div class="nav-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('scholarships') }}">Find Scholarships</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </nav>
+
+    <section class="dashboard-section">
+
+        <div class="dashboard-welcome">
+            <p class="tagline">TRACK YOUR PROGRESS</p>
+
+            <h1>My Applications 📋</h1>
+
+            <p class="description">
+                View your scholarship applications and
+                keep track of their latest status.
+            </p>
+        </div>
+
+        <div class="scholarship-grid">
+
+            {% for application in applications %}
+
+            <div class="scholarship-card">
+
+                <p class="tagline">MY APPLICATION</p>
+
+                <h3>{{ application.title }}</h3>
+
+                <p>
+                    <strong>Provider:</strong>
+                    {{ application.provider or "Not specified" }}
+                </p>
+
+                <p>
+                    <strong>Amount:</strong>
+                    ₹{{ application.amount or "Not specified" }}
+                </p>
+
+                <p>
+                    <strong>Applied On:</strong>
+                    {{ application.application_date }}
+                </p>
+
+                <p>
+                    <strong>Application Status:</strong>
+                </p>
+
+                {% if application.status == 'Approved' %}
+
+                    <span class="status status-approved">
+                        ✓ Approved
+                    </span>
+
+                {% elif application.status == 'Rejected' %}
+
+                    <span class="status status-rejected">
+                        ✕ Rejected
+                    </span>
+
+                {% else %}
+
+                    <span class="status status-pending">
+                        ⏳ Pending
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-message">
+                <h3>No Applications Yet 📋</h3>
+
+                <p>
+                    You haven't applied for any scholarships yet.
+                    Explore available opportunities and submit an application.
+                </p>
+
+                <a href="{{ url_for('scholarships') }}" class="explore-btn">
+                    Find Scholarships →
+                </a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</body>
+</html>

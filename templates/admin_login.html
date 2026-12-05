@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | ScholarConnect</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Scholar<span>Connect</span></div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/login">Student Login</a>
+        </div>
+    </nav>
+
+    <section class="dashboard-section">
+        <div class="dashboard-welcome">
+            <p class="tagline">ADMINISTRATOR ACCESS</p>
+            <h1>Welcome Back, Admin 👋</h1>
+            <p class="description">Sign in to manage ScholarConnect.</p>
+        </div>
+
+        <div class="dashboard-card">
+            <form action="/admin-login" method="POST">
+
+                <label>Email Address</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter admin email"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    required
+                >
+
+                <button type="submit" class="main-btn">
+                    Admin Login →
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,321 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #0B0912;
+    color: #FFFFFF;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: #110D1B;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #A855F7;
+}
+
+.nav-links a {
+    color: #FFFFFF;
+    text-decoration: none;
+    margin-left: 28px;
+}
+
+.nav-links a:hover {
+    color: #C084FC;
+}
+
+.login-btn {
+    border: 1px solid #A855F7;
+    padding: 10px 22px;
+    border-radius: 8px;
+}
+
+.hero {
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background: radial-gradient(circle at 80% 40%, #351354, #0B0912 60%);
+}
+
+.tagline {
+    color: #C084FC;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #A855F7;
+}
+
+.description {
+    color: #AAA0B8;
+    max-width: 550px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.main-btn {
+    display: inline-block;
+    background: #A855F7;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.main-btn:hover {
+    background: #9333EA;
+}
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 45px 8%;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: #171321;
+    border: 1px solid #38234D;
+    padding: 30px 55px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-card h2 {
+    color: #C084FC;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.stat-card p {
+    color: #AAA0B8;
+}
+
+.scholarships {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.scholarships h2,
+.about h2 {
+    font-size: 34px;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #171321;
+    border: 1px solid #38234D;
+    padding: 30px;
+    border-radius: 14px;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #A855F7;
+}
+
+.card h3 {
+    color: #C084FC;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #AAA0B8;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.card a {
+    color: #C084FC;
+    text-decoration: none;
+}
+
+.about {
+    text-align: center;
+    padding: 60px 12%;
+    background: #110D1B;
+}
+
+.about p {
+    color: #AAA0B8;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #AAA0B8;
+}
+
+@media (max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links a {
+        margin: 7px;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .stats {
+        flex-direction: column;
+    }
+}
+
+.login-section {
+    min-height: 85vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.login-card {
+    background: #171321;
+    border: 1px solid #38234D;
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 450px;
+}
+
+.login-card h1 {
+    margin-bottom: 15px;
+}
+
+.login-card label {
+    display: block;
+    margin: 20px 0 8px;
+    color: #C084FC;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #49315F;
+    background: #0B0912;
+    color: white;
+    outline: none;
+}
+
+.login-card input:focus {
+    border-color: #A855F7;
+}
+
+.login-card button {
+    width: 100%;
+    margin-top: 25px;
+    border: none;
+    cursor: pointer;
+}
+
+.register-text {
+    text-align: center;
+    margin-top: 25px;
+    color: #AAA0B8;
+}
+
+.register-text a {
+    color: #C084FC;
+    text-decoration: none;
+}
+
+/* Dashboard */
+
+.dashboard-section {
+    padding: 60px 8%;
+    min-height: 85vh;
+}
+
+.dashboard-welcome {
+    margin-bottom: 45px;
+}
+
+.dashboard-welcome h1 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: #FFFFFF;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.dashboard-card {
+    background: #171321;
+    border: 1px solid #38234D;
+    border-radius: 16px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    border-color: #A855F7;
+}
+
+.dashboard-card h2 {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.dashboard-card h3 {
+    color: #C084FC;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #AAA0B8;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 28px;
+    }
+}
